@@ -32,6 +32,11 @@ $(TARBALL): $(DISTFILES)
 clean:
 	rm -rf $(DISTDIR)
 
+dist-rpm:
+	mkdir -p $(ROOT_DIR)/dist
+	docker run --rm -v "$(ROOT_DIR):/work" -w /work -e VERSION=$(VERSION) goreleaser/nfpm package \
+	--config /work/nfpm.yaml --target /work/dist --packager rpm
+
 shellcheck:
 	docker run --rm --pull always -v "$(ROOT_DIR):/mnt:ro" koalaman/shellcheck-alpine:stable \
 	sh -c 'find /mnt -name "*.sh" -exec shellcheck {} +'
