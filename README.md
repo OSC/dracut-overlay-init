@@ -39,10 +39,12 @@ This installs:
 
 ### From RPM Package
 
-Download the latest RPM from the [GitHub Releases page](https://github.com/your-org/dracut-overlay-init/releases) and install:
+Download the latest RPM from the [GitHub Releases page](https://github.com/OSC/dracut-overlay-init/releases) and install:
 
 ```bash
-sudo dnf install dracut-overlay-init-*.rpm
+VERSION=$(curl -sL https://api.github.com/repos/OSC/dracut-overlay-init/releases/latest | jq -r '.tag_name')
+
+sudo dnf install https://github.com/OSC/dracut-overlay-init/releases/latest/download/dracut-overlay-init-$VERSION-1.noarch.rpm
 ```
 
 ## Building the Initramfs

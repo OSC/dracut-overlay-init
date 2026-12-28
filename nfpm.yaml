@@ -1,5 +1,5 @@
 name: dracut-overlay-init
-arch: amd64
+arch: all
 platform: linux
 version: ${VERSION}
 maintainer: Trey Dockendorf <tdockendorf@osc.edu>
@@ -15,3 +15,4 @@ depends:
   - dracut
   - dracut-live
   - dracut-network
+  - python3
