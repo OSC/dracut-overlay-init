@@ -1,0 +1,17 @@
+name: dracut-overlay-init
+arch: amd64
+platform: linux
+version: ${VERSION}
+maintainer: Trey Dockendorf <tdockendorf@osc.edu>
+description: Dracut overlay-init module
+contents:
+  - src: ./modules.d/65overlay-init/module-setup.sh
+    dst: /usr/lib/dracut/modules.d/65overlay-init/module-setup.sh
+  - src: ./modules.d/65overlay-init/overlay-init.sh
+    dst: /usr/lib/dracut/modules.d/65overlay-init/overlay-init.sh
+  - src: ./patches/dracut-patch.py
+    dst: /usr/share/65overlay-init/dracut-patch.py
+depends:
+  - dracut
+  - dracut-live
+  - dracut-network
