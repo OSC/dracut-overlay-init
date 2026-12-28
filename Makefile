@@ -1,0 +1,37 @@
+ROOT_DIR = $(shell dirname $(realpath $(firstword $(MAKEFILE_LIST))))
+PROJECT := dracut-overlay-init
+MODULE_NAME := 65overlay-init
+VERSION  := $(shell git describe --tags --always --dirty 2>/dev/null)
+DISTNAME := $(PROJECT)-$(VERSION)
+DISTDIR  := dist
+TARBALL  := $(DISTDIR)/$(DISTNAME).tar.gz
+PREFIX      ?= /usr
+DRACUT_DIR  ?= $(PREFIX)/lib/dracut/modules.d/$(MODULE_NAME)
+DESTDIR     ?=
+
+MODULE_FILES := module-setup.sh overlay-init.sh
+DISTFILES := Makefile README.md LICENSE modules.d/
+
+.PHONY: install uninstall dist clean
+
+install:
+	install -d -m 0755 $(DESTDIR)$(DRACUT_DIR)
+	install -m 0755 $(MODULE_FILES) $(DESTDIR)$(DRACUT_DIR)/
+
+uninstall:
+	rm -rf $(DESTDIR)$(DRACUT_DIR)
+
+dist: $(TARBALL)
+
+$(TARBALL): $(DISTFILES)
+	@mkdir -p $(DISTDIR)/$(DISTNAME)
+	cp -r $(DISTFILES) $(DISTDIR)/$(DISTNAME)/
+	tar -czf $@ -C $(DISTDIR) $(DISTNAME)
+	@rm -rf $(DISTDIR)/$(DISTNAME)
+
+clean:
+	rm -rf $(DISTDIR)
+
+shellcheck:
+	docker run --rm --pull always -v "$(ROOT_DIR):/mnt:ro" koalaman/shellcheck-alpine:stable \
+	sh -c 'find /mnt -name "*.sh" -exec shellcheck {} +'
