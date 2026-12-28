@@ -7,19 +7,24 @@ DISTDIR  := dist
 TARBALL  := $(DISTDIR)/$(DISTNAME).tar.gz
 PREFIX      ?= /usr
 DRACUT_DIR  ?= $(PREFIX)/lib/dracut/modules.d/$(MODULE_NAME)
+PATCH_DIR   ?= $(PREFIX)/share/$(MODULE_NAME)
 DESTDIR     ?=
 
-MODULE_FILES := module-setup.sh overlay-init.sh
-DISTFILES := Makefile README.md LICENSE modules.d/
+MODULE_FILES := modules.d/$(MODULE_NAME)/module-setup.sh \
+				modules.d/$(MODULE_NAME)/overlay-init.sh
+PATCH_FILES := patches/dracut-patch.py
+DISTFILES := Makefile README.md LICENSE modules.d patches
 
 .PHONY: install uninstall dist clean
 
 install:
 	install -d -m 0755 $(DESTDIR)$(DRACUT_DIR)
 	install -m 0755 $(MODULE_FILES) $(DESTDIR)$(DRACUT_DIR)/
+	install -d -m 0755 $(DESTDIR)$(PATCH_DIR)
+	install -m 0755 $(PATCH_FILES) $(DESTDIR)$(PATCH_DIR)/
 
 uninstall:
-	rm -rf $(DESTDIR)$(DRACUT_DIR)
+	rm -rf $(DESTDIR)$(DRACUT_DIR) $(DESTDIR)$(PATCH_DIR)
 
 dist: $(TARBALL)
 
